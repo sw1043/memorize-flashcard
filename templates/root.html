@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <title>Flashcards</title>
+</head>
+<body>
+    <h1>암기 플래시카드</h1>
+    <form id="goto-form" action="#" method="get">
+        <input id="img_page" type="number" name="img_page" min="0" step="1" placeholder="0">
+        <button type="submit" class="toggle-button">페이지 이동</button>
+    </form>
+    <a class="button" href="{{ url_for('load_nextcard', img_page='0') }}">처음 카드</a>
+    <a class="darker-button" href="{{ url_for('load_shuffle') }}">랜덤 카드</a>
+    <script>
+        document.getElementById('goto-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const page = document.getElementById('img_page').value.trim() - 1;
+            if (!page) {
+                return;
+            }
+            const baseUrl = "{{ url_for('load_nextcard', img_page='0') }}";
+            const targetUrl = baseUrl.slice(0, -1) + encodeURIComponent(page);
+            window.location.href = targetUrl;
+        });
+    </script>
+</body>
+</html>

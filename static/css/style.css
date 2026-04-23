@@ -1,0 +1,163 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f6f7ff;
+    font-family: "Noto Sans KR", sans-serif;
+    color: #000000e0;
+    text-align: center;
+    padding: 0.5rem;
+    margin: 0;
+}
+
+h1 {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+table {
+    min-height: 3rem;
+    min-width: 80%;
+    max-width: 600px;
+}
+
+a {
+    text-decoration: none;
+    text-align: center;
+    font-size: 1rem;
+}
+
+.button {
+    background-color: #286baae0;
+    border: none;
+    color: white;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    display: block;
+    margin: 0.75rem auto;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    min-height: 3rem;
+    min-width: 80%;
+    max-width: 600px;
+    touch-action: manipulation;
+}
+
+.button:active {
+    opacity: 0.85;
+}
+
+.toggle-button {
+    background-color: #9fc8eee0;
+    border: none;
+    color: #000000e0;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    display: block;
+    margin: 0.75rem auto;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    min-height: 3rem;
+    min-width: 80%;
+    max-width: 600px;
+    touch-action: manipulation;
+}
+
+.toggle-button:active {
+    opacity: 0.85;
+}
+
+.darker-button {
+    background-color: #16395ae0;
+    border: none;
+    color: white;
+    text-align: center;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    display: block;
+    margin: 0.75rem auto;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    min-height: 3rem;
+    min-width: 80%;
+    max-width: 600px;
+    touch-action: manipulation;
+
+}
+
+.darker-button:active {
+    opacity: 0.85;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    margin: 1rem 0;
+}
+
+#content {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+/* 모바일 기기 (600px 이하) */
+@media (max-width: 600px) {
+    body {
+        padding: 0.75rem;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+        margin: 1.5rem 0;
+    }
+    
+    a {
+        font-size: 1.1rem;
+    }
+    
+    table {
+        min-height: 3.5rem;
+        min-width: 90%;
+    }
+    
+    .button,
+    .toggle-button,
+    .darker-button {
+        padding: 1.2rem 2.5rem;
+        font-size: 1.1rem;
+        min-height: 3.5rem;
+        min-width: 90%;
+    }
+    
+    img {
+        margin: 1.0rem 0;
+    }
+    
+    #content {
+        font-size: 1.0rem;
+    }
+}
+
+/* 태블릿 (601px - 1024px) */
+@media (min-width: 601px) and (max-width: 1024px) {
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .button,
+    .toggle-button,
+    .darker-button {
+        min-width: 70%;
+        max-width: 500px;
+    }
+
+    table {
+        min-width: 70%;
+        max-width: 500px;
+    }
+    
+}

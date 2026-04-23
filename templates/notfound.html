@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <title>404 - 페이지를 찾을 수 없습니다</title>
+    <style>
+        .error-code {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #1f588de0;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        .error-message {
+            font-size: 1.3rem;
+            margin: 1rem 0 2rem 0;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            .error-code {
+                font-size: 3rem;
+                margin: 1.5rem 0 0.5rem 0;
+            }
+            
+            .error-message {
+                font-size: 1.1rem;
+                margin: 0.75rem 0 1.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <p class="error-message">죄송합니다. 요청하신 페이지가 존재하지 않습니다.</p>
+    <a class="darker-button" href="{{ url_for('load_root') }}">처음으로</a>
+</body>
+</html>

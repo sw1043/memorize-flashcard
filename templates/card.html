@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <title>Flashcards</title>
+</head>
+<body>
+    <h1> </h1>
+    {% for img_file in images %}
+    <img src="{{ url_for('images', filename=img_file) }}" alt="Flashcard Image" style="width:300px;height:200px;">
+    {% endfor %}
+    <a class="toggle-button" onclick="toggleContent()">정답 보기</button>
+    <div id="content" style="display:none;"> 
+        <br> Page {{ img_page }}: {{ img_name }} <br>
+    </div>
+    </a>
+    <table style="margin: auto; width:100%;">
+        <tr>
+            <td style="width:50%;">
+                <a class="button" href="{{ url_for('load_prevcard', img_page=img_page) }}" style="width:100%; display:block;">이전 카드</a>
+            </td>
+            <td style="width:50%;">
+                <a class="button" href="{{ url_for('load_nextcard', img_page=img_page) }}" style="width:100%; display:block;">다음 카드</a>
+            </td>
+        </tr>
+    </table>
+
+    <a class="button" href="{{ url_for('load_shuffle') }}">랜덤 카드</a> 
+    <a class="darker-button" href="{{ url_for('load_root') }}">처음으로</a> 
+</body>
+<script>
+    function toggleContent() {
+        const contentDiv = document.getElementById('content');
+        contentDiv.style.display = contentDiv.style.display === 'none' ? 'block' : 'none';
+    }
+</script>
+</html>
